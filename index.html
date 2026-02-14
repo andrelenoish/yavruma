@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>essek askima🦫</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: #fff;
+  text-align: center;
+}
+
+.card {
+  background: rgba(255,255,255,0.18);
+  padding: 30px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 420px;
+  backdrop-filter: blur(10px);
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#messageBox {
+  display: none;
+  margin-top: 20px;
+  background: rgba(0,0,0,0.25);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+#timer {
+  margin-top: 15px;
+  font-size: 0.95rem;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 24px;
+  animation: fly 4s linear forwards;
+}
+
+@keyframes fly {
+  to {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>askitombalimbitanemhayatim🤸</h1>
+
+  <p>KEREM DONMEZ TARAFINDAN
+HAZIRLAMMISTIR...
+E💖K</p>
+
+  <button onclick="openLove()">her zerremin icini gor 🤪🦫</button>
+
+  <div id="messageBox">
+    <p>
+      bebegim yavrum hayatim seni cok ama coooook seviyorum 
+      iyiki hayatimdasin iyiki bana bu hayati yasatmissin 
+      bu ozel gunde yaninda olamadigim icin sana bu hediyeyi hazirladim
+      1 saattir falan bununla ugrasiyorum ama her zerrene ayri ayri asik oldugum icin 😊
+      ugrasmak degil yaparken benimde hosuma gidiyo yani 
+      umarim guzel olmustur bende acmadim daha kontrol edicem simdi
+      tekrardan tesekkur ederim hersey icin 
+      seni cok seviyorum 🦫
+    </p>
+  </div>
+
+  <div id="timer"></div>
+</div>
+
+<audio id="music" src="heart-to-heart.mp3"></audio>
+
+<script>
+const startDate = new Date("2025-08-26T10:30:00"); 
+// 👉 TANISMA TARİHİNİ BURADAN DEĞİŞTİR
+
+function openLove() {
+  document.getElementById("messageBox").style.display = "block";
+  document.getElementById("music").play();
+  for (let i = 0; i < 15; i++) createHeart();
+}
+
+function updateTimer() {
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("timer").innerText =
+    `⏳ ${days} gün ${hours} saat ${minutes} dakika oldu`;
+}
+
+setInterval(updateTimer, 1000);
+updateTimer();
+
+function createHeart() {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "ECRIN GOGEN";
+  h.style.left = Math.random() * 270 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 4000);
+}
+</script>
+
+</body>
+</html>
